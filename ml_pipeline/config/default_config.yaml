@@ -1,0 +1,33 @@
+project_name: "MultiModal_Drug_Discovery_Eval"
+
+data:
+  n_samples: 1000
+  test_size: 0.2
+  random_state: 42
+  synthetic:
+    n_omics_features: 500
+    n_imaging_features: 50
+
+pipeline:
+  target_column: "Target_Class"
+  problem_type: "classification" # or "regression"
+  preprocessing:
+    numerical_strategy: "mean" # imputation
+    categorical_strategy: "most_frequent"
+
+models:
+  - name: "random_forest"
+    params:
+      n_estimators: 100
+      max_depth: 10
+  - name: "xgboost"
+    params:
+      n_estimators: 100
+      learning_rate: 0.1
+
+evaluation:
+  cv_folds: 5
+  metrics: ["accuracy", "f1", "roc_auc"]
+
+tracking:
+  experiment_dir: "experiments"
